@@ -1,0 +1,125 @@
+TICHA (KYIC) — SIERRA LEONE NATIONAL CURRICULUM REFERENCE
+=========================================================
+Instructions for administrators / curriculum specialists:
+Paste official Ministry of Basic and Senior Secondary Education (MBSSE)
+Sierra Leone Basic Education syllabus text, strands, and learning outcomes
+into this file. Ticha reads this file on every lesson plan request and
+cites directly from it. Do not invent official outcome codes.
+
+Below is an initial sample reference aligned with the Sierra Leone Basic
+Education Curriculum Framework (Primary 1-6 and JSS 1-3) for prototype testing.
+
+-----------------------------------------------------
+SUBJECT: ENGLISH LANGUAGE
+-----------------------------------------------------
+Primary 1 - Primary 3 (Lower Primary)
+- Strand: Listening and Speaking — Greetings, polite classroom expressions,
+  listening to short local stories, retelling events in sequence.
+- Strand: Phonics and Early Reading — Letter sounds, blending simple CVC words,
+  reading familiar words from classroom charts and everyday life.
+- Strand: Writing — Forming letters neatly, writing simple sentences about
+  family, school, and community.
+
+Primary 4 - Primary 6 (Upper Primary)
+- Strand: Reading Comprehension — Reading short passages about Sierra Leonean
+  daily life, identifying main ideas, answering literal and simple inferential
+  questions.
+- Strand: Grammar and Usage — Parts of speech (nouns, verbs, adjectives,
+  pronouns), simple present/past/future tenses, punctuation (full stops,
+  question marks, commas).
+- Strand: Composition — Writing friendly letters, short descriptive paragraphs,
+  and simple reports.
+
+JSS 1 - JSS 3 (Junior Secondary)
+- Strand: Comprehension and Summary — Identifying topic sentences, summarizing
+  informational texts, understanding vocabulary in context.
+- Strand: Grammar and Structure — Subject-verb agreement, active and passive
+  voice, direct and indirect speech, complex sentences.
+- Strand: Writing — Formal and informal letters, narrative and argumentative
+  essays, speech writing.
+
+-----------------------------------------------------
+SUBJECT: MATHEMATICS
+-----------------------------------------------------
+Primary 1 - Primary 3 (Lower Primary)
+- Strand: Number and Numeration — Counting, reading, and writing whole numbers
+  up to 1,000; place value (hundreds, tens, units).
+- Strand: Basic Operations — Addition and subtraction with and without regrouping,
+  early multiplication as repeated addition, sharing equally (early division).
+- Strand: Everyday Measurement and Money — Measuring length with hands/sticks,
+  telling time (o'clock, half past), recognizing Sierra Leonean Leones and
+  making simple change.
+
+Primary 4 - Primary 6 (Upper Primary)
+- Strand: Fractions, Decimals and Percentages — Equivalent fractions, adding
+  and subtracting simple fractions, converting simple fractions to decimals and
+  percentages.
+- Strand: Operations and Word Problems — Multi-digit multiplication and long
+  division; solving practical market and household word problems using Leones.
+- Strand: Geometry and Measurement — Perimeter and area of rectangles and
+  squares; properties of common 2D and 3D shapes; mass (g, kg) and capacity (ml, l).
+
+JSS 1 - JSS 3 (Junior Secondary)
+- Strand: Number and Algebra — Directed numbers (integers), simplifying
+  algebraic expressions, solving linear equations in one variable, ratios and
+  proportions.
+- Strand: Geometry and Mensuration — Angles on a straight line and in triangles,
+  Pythagoras' theorem (JSS 2-3), area and circumference of circles.
+- Strand: Statistics and Probability — Collecting local class data, frequency
+  tables, bar charts, mean, median, and mode.
+
+-----------------------------------------------------
+SUBJECT: INTEGRATED SCIENCE
+-----------------------------------------------------
+Primary 1 - Primary 3 (Lower Primary)
+- Strand: Living and Non-Living Things — Identifying plants, animals, and
+  non-living objects in the school yard; basic needs of living things.
+- Strand: Personal Health and Hygiene — Handwashing with soap and water, keeping
+  teeth and body clean, safe drinking water.
+- Strand: Weather and Environment — Observing sunny, rainy, and Harmattan
+  conditions; keeping the school compound clean.
+
+Primary 4 - Primary 6 (Upper Primary)
+- Strand: Plants and Agriculture — Parts of a flowering plant and their functions,
+  seed germination, local crops (rice, cassava, groundnuts) and soil types.
+- Strand: Human Body and Health — Basic digestive and respiratory systems,
+  balanced diet using local foods, preventing malaria and water-borne diseases.
+- Strand: Matter, Energy and Simple Machines — States of matter (solid, liquid,
+  gas), sources of heat and light, simple levers and pulleys.
+
+JSS 1 - JSS 3 (Junior Secondary)
+- Strand: Diversity of Living Things — Plant and animal cells, classification
+  of living organisms, food chains and local ecosystems.
+- Strand: Matter and Chemical Changes — Mixtures and separation methods
+  (filtration, evaporation, decanting), acids and bases, physical vs chemical
+  changes.
+- Strand: Forces, Energy and Electricity — Forms of energy, energy conversion,
+  simple electric circuits, conductors and insulators.
+
+-----------------------------------------------------
+SUBJECT: SOCIAL STUDIES
+-----------------------------------------------------
+Primary 1 - Primary 3 (Lower Primary)
+- Strand: Family and Community — Roles of family members, respect and
+  cooperation at home and school, community helpers (teachers, nurses, farmers,
+  traders).
+- Strand: Our Immediate Environment — Directions, landmarks near school, caring
+  for shared spaces and water sources.
+
+Primary 4 - Primary 6 (Upper Primary)
+- Strand: Geography of Sierra Leone — Districts and regions (Western Area,
+  Northern, North-West, Southern, Eastern), major rivers, climate and seasons
+  (rainy season, dry season, Harmattan).
+- Strand: Civics and Citizenship — Rights and responsibilities of children,
+  national symbols of Sierra Leone (flag, coat of arms, anthem), peaceful
+  conflict resolution.
+- Strand: Economic Activities — Farming, fishing, trading in local markets,
+  transport and communication.
+
+JSS 1 - JSS 3 (Junior Secondary)
+- Strand: Governance and Democracy — Branches of government, local councils,
+  rule of law, civic participation and community development.
+- Strand: Sierra Leone History and Culture — Cultural diversity, ethnic groups,
+  traditional leadership, independence and nation-building.
+- Strand: Environment and Sustainable Development — Deforestation, waste
+  management, climate resilience, and protecting community resources.

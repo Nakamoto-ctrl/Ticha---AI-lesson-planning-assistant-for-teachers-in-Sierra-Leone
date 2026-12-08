@@ -1,0 +1,10 @@
+{
+  "name": "EduBridge Lesson Planner",
+  "description": "Mobile-first WhatsApp-style AI lesson-planning assistant for primary and junior secondary teachers in Sierra Leone.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
