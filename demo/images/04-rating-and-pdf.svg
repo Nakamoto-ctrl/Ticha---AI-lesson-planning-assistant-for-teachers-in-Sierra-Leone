@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" width="920" height="580" role="img" aria-label="Ticha anonymous 1-5 star rating and print-friendly PDF preview">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#12332B" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="920" height="580" fill="#F4F8F5"/>
+
+  <!-- Left Panel: Anonymous Rating Card -->
+  <rect x="36" y="42" width="400" height="496" rx="18" fill="#FFFFFF" stroke="#D8E6DF" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+    <text x="64" y="86" font-size="18" font-weight="800" fill="#12332B">Rate this plan (anonymous)</text>
+    <text x="408" y="86" font-size="13" font-weight="700" fill="#0B6B4F" text-anchor="end">Saved</text>
+
+    <!-- 5 Gold Stars -->
+    <text x="64" y="138" font-size="38" fill="#FFD84D" stroke="#C49600" stroke-width="0.8" letter-spacing="6">★★★★★</text>
+    <text x="292" y="132" font-size="16" font-weight="700" fill="#526B63">5 / 5</text>
+
+    <!-- Checkboxes -->
+    <rect x="64" y="168" width="344" height="46" rx="11" fill="#F4F8F5" stroke="#0B6B4F" stroke-width="1.4"/>
+    <rect x="80" y="182" width="18" height="18" rx="4" fill="#0B6B4F"/>
+    <path d="M84 191l3 3 7-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="110" y="196" font-size="14" font-weight="600" fill="#0B6B4F">Matches curriculum</text>
+
+    <rect x="64" y="224" width="344" height="46" rx="11" fill="#F4F8F5" stroke="#0B6B4F" stroke-width="1.4"/>
+    <rect x="80" y="238" width="18" height="18" rx="4" fill="#0B6B4F"/>
+    <path d="M84 247l3 3 7-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="110" y="252" font-size="14" font-weight="600" fill="#0B6B4F">Easy to use</text>
+
+    <rect x="64" y="280" width="344" height="46" rx="11" fill="#F4F8F5" stroke="#0B6B4F" stroke-width="1.4"/>
+    <rect x="80" y="294" width="18" height="18" rx="4" fill="#0B6B4F"/>
+    <path d="M84 303l3 3 7-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="110" y="308" font-size="14" font-weight="600" fill="#0B6B4F">Saved me time</text>
+
+    <rect x="64" y="336" width="344" height="46" rx="11" fill="#FFFFFF" stroke="#D8E6DF" stroke-width="1.2"/>
+    <rect x="80" y="350" width="18" height="18" rx="4" fill="#FFFFFF" stroke="#B7CCC3" stroke-width="1.4"/>
+    <text x="110" y="364" font-size="14" font-weight="500" fill="#12332B">Contains an error</text>
+
+    <!-- Optional comment input -->
+    <rect x="64" y="400" width="344" height="46" rx="11" fill="#F4F8F5" stroke="#C6DBD1"/>
+    <text x="78" y="428" font-size="13" fill="#526B63">Helpful for large P4 class (no names)</text>
+
+    <!-- Save CTA -->
+    <rect x="64" y="462" width="344" height="48" rx="12" fill="#0B6B4F"/>
+    <text x="236" y="491" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Save rating</text>
+  </g>
+
+  <!-- Right Panel: Print-Friendly PDF Sheet -->
+  <rect x="468" y="28" width="416" height="524" rx="8" fill="#FFFFFF" stroke="#D8E6DF" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <rect x="468" y="28" width="416" height="96" rx="8" fill="#F4F8F5"/>
+  <rect x="468" y="114" width="416" height="10" fill="#F4F8F5"/>
+  <line x1="494" y1="124" x2="858" y2="124" stroke="#0B6B4F" stroke-width="2.5"/>
+
+  <!-- Ticha Wordmark on PDF Header -->
+  <text x="494" y="84" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="34" font-weight="800" fill="#12332B">Tich</text>
+  <g transform="translate(568,48) scale(0.27)">
+    <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F"/>
+    <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+  </g>
+  <text x="494" y="108" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#526B63">Lesson plans that know your classroom · KYIC Prototype</text>
+
+  <!-- PDF Content -->
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" fill="#12332B">
+    <text x="494" y="156" font-size="18" font-weight="800">Adding Fractions</text>
+    <text x="494" y="176" font-size="11.5" fill="#526B63">Primary 4 · Mathematics · 40 min · Over 50 pupils · Chalk &amp; board</text>
+
+    <text x="494" y="206" font-size="12.5" font-weight="700" fill="#0B6B4F">Curriculum link</text>
+    <text x="494" y="224" font-size="12">Sierra Leone Basic Education Curriculum — Fractions, Decimals</text>
+    <text x="494" y="240" font-size="12">and Percentages (Upper Primary).</text>
+
+    <text x="494" y="268" font-size="12.5" font-weight="700" fill="#0B6B4F">Learning objectives</text>
+    <text x="494" y="286" font-size="12">• Add simple fractions with common denominators.</text>
+    <text x="494" y="303" font-size="12">• Apply fractions to buying and sharing food at local markets.</text>
+
+    <text x="494" y="331" font-size="12.5" font-weight="700" fill="#0B6B4F">Materials</text>
+    <text x="494" y="349" font-size="12">• Chalk, blackboard, bottle tops, and small stones from the yard.</text>
+
+    <text x="494" y="377" font-size="12.5" font-weight="700" fill="#0B6B4F">Step-by-step activities &amp; Assessment</text>
+    <text x="494" y="395" font-size="12">• Intro (5 min): Share a chalk mango into quarters on the board.</text>
+    <text x="494" y="412" font-size="12">• Main (17 min): Guided board sums + chorus checks for 50+ pupils.</text>
+    <text x="494" y="429" font-size="12">• Pairs (10 min): Bench partners solve 2 sums with bottle tops.</text>
+    <text x="494" y="446" font-size="12">• Quick check (8 min): 3 questions with worked teacher answers.</text>
+
+    <text x="494" y="476" font-size="11.5" font-weight="700" fill="#0B6B4F">This is a draft. Please review it before use.</text>
+
+    <line x1="494" y1="494" x2="858" y2="494" stroke="#E3EFE9" stroke-width="1"/>
+    <text x="494" y="514" font-size="10.5" fill="#526B63">Ticha is a prototype from KYIC for evaluation. Plans are AI-generated drafts</text>
+    <text x="494" y="529" font-size="10.5" fill="#526B63">and must be reviewed by the teacher. Do not enter personal information.</text>
+  </g>
+</svg>

@@ -1,0 +1,2241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ticha — Interactive Demo for Judges</title>
+    <meta
+      name="description"
+      content="Lesson plans that know your classroom. Standalone interactive demo of Ticha (KYIC prototype) for primary and junior secondary teachers in Sierra Leone."
+    />
+    <meta name="theme-color" content="#0B6B4F" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg viewBox='0 0 150 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z' fill='%230B6B4F'/%3E%3Ctext x='66' y='108' font-family='Arial,sans-serif' font-weight='700' font-size='100' fill='%23FFD84D' text-anchor='middle'%3E%CE%B1%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      /* Self-contained lightweight CSS — works 100% offline on low-end Android phones & desktop browsers */
+      :root {
+        --green: #0b6b4f;
+        --green-dark: #095941;
+        --gold: #ffd84d;
+        --gold-dark: #c49600;
+        --ink: #12332b;
+        --muted: #526b63;
+        --bg: #f4f8f5;
+        --border: #d8e6df;
+        --border-strong: #c6dbd1;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        background: var(--bg);
+      }
+
+      /* Top deep-green WhatsApp-style header */
+      .topbar {
+        height: 56px;
+        background: var(--green);
+        color: var(--white);
+        padding: 0 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-shrink: 0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      }
+
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-tile {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .header-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 10px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--white);
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .header-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .header-btn:focus-visible {
+        outline-color: var(--gold);
+      }
+
+      /* Desktop 2-column WhatsApp-Web layout; full-bleed mobile chat on phones */
+      .workspace {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        .workspace {
+          margin: 16px auto;
+          border-radius: 16px;
+          overflow: hidden;
+          border: 1px solid var(--border);
+          box-shadow: 0 4px 18px rgba(18, 51, 43, 0.08);
+        }
+
+        .sidebar {
+          display: flex;
+          flex-direction: column;
+          width: 310px;
+          flex-shrink: 0;
+          background: var(--white);
+          border-right: 1px solid var(--border);
+        }
+      }
+
+      .sidebar-brand {
+        padding: 20px;
+        background: var(--bg);
+        border-bottom: 1px solid #e3efe9;
+      }
+
+      .sidebar-section {
+        padding: 18px 20px;
+        border-bottom: 1px solid #e3efe9;
+      }
+
+      .sidebar-heading {
+        margin: 0 0 12px 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      .detail-list {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #edf4f0;
+      }
+
+      .detail-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .detail-label {
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .detail-value {
+        text-align: right;
+        font-weight: 600;
+        color: var(--ink);
+        word-break: break-word;
+      }
+
+      .detail-value.empty {
+        font-weight: 400;
+        color: #8fa59d;
+      }
+
+      .sidebar-footer {
+        padding: 18px 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      /* Chat pane */
+      .chat-pane {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg);
+        background-image: radial-gradient(rgba(11, 107, 79, 0.06) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      .chat-stream {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 14px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* Full Ticha logo welcome card */
+      .welcome-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 16px;
+        text-align: center;
+        box-shadow: 0 1px 2px rgba(18, 51, 43, 0.04);
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        line-height: 1;
+        user-select: none;
+      }
+
+      .wordmark-text {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      .wordmark-md .wordmark-text {
+        font-size: 28px;
+      }
+
+      .wordmark-bubble {
+        width: 44px;
+        height: 48px;
+        transform: translateY(3px);
+      }
+
+      .wordmark-md .wordmark-bubble {
+        width: 32px;
+        height: 36px;
+        transform: translateY(2px);
+      }
+
+      .welcome-tagline {
+        margin: 8px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .welcome-sub {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Chat rows & bubbles */
+      .msg-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .msg-row.teacher {
+        justify-content: flex-end;
+      }
+
+      .msg-avatar {
+        width: 30px;
+        height: 32px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .bubble {
+        max-width: 86%;
+        padding: 11px 14px;
+        border-radius: 16px;
+        font-size: 15px;
+        line-height: 1.5;
+        word-break: break-word;
+        box-shadow: 0 1px 2px rgba(18, 51, 43, 0.05);
+      }
+
+      @media (min-width: 640px) {
+        .bubble {
+          max-width: 78%;
+        }
+      }
+
+      .bubble.assistant {
+        background: var(--white);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-top-left-radius: 4px;
+      }
+
+      .bubble.teacher {
+        background: var(--green);
+        color: var(--white);
+        border-top-right-radius: 4px;
+      }
+
+      .bubble-text {
+        white-space: pre-line;
+      }
+
+      .bubble-time {
+        margin-top: 4px;
+        text-align: right;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        user-select: none;
+      }
+
+      .bubble.teacher .bubble-time {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* Structured lesson plan formatting */
+      .plan-meta {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .plan-body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
+
+      .plan-section-title {
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      .plan-bullet {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding-left: 4px;
+      }
+
+      .plan-bullet-dot {
+        color: var(--green);
+        font-weight: 700;
+        user-select: none;
+      }
+
+      .plan-tip {
+        margin-top: 6px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: #fffbeb;
+        border: 1px solid #f3dc7b;
+        font-size: 12.5px;
+        color: var(--ink);
+      }
+
+      .plan-draft-note {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      .plan-actions {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tool-btn {
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 11px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .tool-btn:hover {
+        background: #e7f2ec;
+      }
+
+      .tool-btn.active {
+        background: var(--green);
+        border-color: var(--green);
+        color: var(--white);
+      }
+
+      /* Quick-reply tap buttons */
+      .quick-replies {
+        padding-left: 38px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .quick-caption {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .quick-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .quick-btn {
+        min-height: 44px;
+        padding: 8px 15px;
+        border-radius: 12px;
+        border: 1.5px solid var(--green);
+        background: var(--white);
+        color: var(--green);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 1px 2px rgba(18, 51, 43, 0.04);
+      }
+
+      .quick-btn:hover {
+        background: #e7f2ec;
+      }
+
+      .quick-btn.primary {
+        background: var(--green);
+        color: var(--white);
+      }
+
+      .quick-btn.primary:hover {
+        background: var(--green-dark);
+      }
+
+      /* Inline anonymous rating card */
+      .rating-card {
+        margin-left: 38px;
+        max-width: 86%;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        border-top-left-radius: 4px;
+        padding: 14px 16px;
+        box-shadow: 0 1px 2px rgba(18, 51, 43, 0.04);
+      }
+
+      @media (min-width: 640px) {
+        .rating-card {
+          max-width: 78%;
+        }
+      }
+
+      .rating-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .rating-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .rating-saved {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      .stars-row {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .star-btn {
+        min-width: 44px;
+        min-height: 44px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        font-size: 26px;
+        line-height: 1;
+        color: #c6dbd1;
+      }
+
+      .star-btn.filled {
+        color: var(--gold-dark);
+        text-shadow: 0 0 1px var(--gold);
+      }
+
+      .star-btn:hover {
+        background: var(--bg);
+      }
+
+      .ticks-grid {
+        margin-top: 8px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      @media (min-width: 540px) {
+        .ticks-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .tick-label {
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .tick-label.checked {
+        border-color: var(--green);
+        background: var(--bg);
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      .tick-label input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--green);
+      }
+
+      .rating-submit-row {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .rating-input {
+        flex: 1;
+        min-width: 180px;
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: 11px;
+        border: 1px solid var(--border-strong);
+        font-size: 14px;
+        color: var(--ink);
+      }
+
+      .btn-solid {
+        min-height: 44px;
+        padding: 0 16px;
+        border: none;
+        border-radius: 11px;
+        background: var(--green);
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .btn-solid:hover {
+        background: var(--green-dark);
+      }
+
+      .btn-solid:disabled {
+        background: #b9ccc3;
+        cursor: not-allowed;
+      }
+
+      .btn-outline {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--border-strong);
+        border-radius: 11px;
+        background: var(--white);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .btn-outline:hover {
+        background: var(--bg);
+      }
+
+      /* Bottom composer */
+      .composer {
+        background: var(--white);
+        border-top: 1px solid var(--border);
+        padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+        flex-shrink: 0;
+      }
+
+      .voice-status {
+        margin-bottom: 6px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        color: var(--green);
+      }
+
+      .composer-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .composer-input {
+        flex: 1;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        font-size: 15px;
+        color: var(--ink);
+      }
+
+      .composer-input:focus {
+        background: var(--white);
+        border-color: var(--green);
+      }
+
+      .circle-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .mic-btn {
+        background: var(--bg);
+        color: var(--green);
+        border: 1px solid var(--border-strong);
+      }
+
+      .mic-btn.highlight {
+        background: var(--gold);
+        color: var(--ink);
+        border-color: var(--gold);
+      }
+
+      .mic-btn.listening {
+        background: #c62828;
+        color: var(--white);
+        border-color: #c62828;
+      }
+
+      .send-btn {
+        background: var(--green);
+        color: var(--white);
+      }
+
+      .send-btn:disabled {
+        background: #b9ccc3;
+        cursor: not-allowed;
+      }
+
+      /* Modals & Admin View */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(18, 51, 43, 0.5);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      @media (min-width: 640px) {
+        .modal-backdrop {
+          align-items: center;
+          padding: 16px;
+        }
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 460px;
+        max-height: 90dvh;
+        overflow-y: auto;
+        background: var(--white);
+        border-radius: 22px 22px 0 0;
+        padding: 22px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      }
+
+      @media (min-width: 640px) {
+        .modal-card {
+          border-radius: 18px;
+        }
+      }
+
+      .disclaimer-box {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 600;
+      }
+
+      .admin-shell {
+        min-height: 100dvh;
+        background: var(--bg);
+      }
+
+      .admin-main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      @media (min-width: 900px) {
+        .kpi-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .kpi-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .kpi-label {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .kpi-val {
+        margin: 6px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .table-wrap {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 11px 14px;
+        border-bottom: 1px solid #edf4f0;
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--bg);
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Print-only PDF layout */
+      .print-only {
+        display: none;
+      }
+
+      @media print {
+        body {
+          background: #ffffff !important;
+        }
+
+        .no-print {
+          display: none !important;
+        }
+
+        .print-only {
+          display: block !important;
+          padding: 4mm;
+          color: var(--ink);
+        }
+
+        @page {
+          margin: 15mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main Chat View -->
+    <div id="chatView" class="app-shell no-print">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-tile" aria-hidden="true">
+            <svg viewBox="0 0 150 160" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F" />
+              <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+            </svg>
+          </span>
+          <h1 class="brand-title">Ticha</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="newBtn" class="header-btn" title="Start a new lesson">
+            New lesson
+          </button>
+          <button type="button" id="aboutBtn" class="header-btn" title="About Ticha">
+            About
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <!-- Desktop summary sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-brand">
+            <span class="wordmark wordmark-md" aria-label="Ticha">
+              <span class="wordmark-text">Tich</span>
+              <svg class="wordmark-bubble" viewBox="0 0 150 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F" />
+                <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+              </svg>
+            </span>
+            <p style="margin: 8px 0 0; font-size: 12.5px; font-weight: 600;">
+              Lesson plans that know your classroom
+            </p>
+            <p style="margin: 3px 0 0; font-size: 11px; color: var(--muted);">
+              Prototype for teacher testing · KYIC · Judge Demo
+            </p>
+          </div>
+
+          <div class="sidebar-section">
+            <h2 class="sidebar-heading">Current lesson details</h2>
+            <div id="sidebarDetails" class="detail-list"></div>
+          </div>
+
+          <div class="sidebar-footer">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <button type="button" id="sidebarNewBtn" class="btn-solid" style="width: 100%;">
+                Start new lesson
+              </button>
+              <button type="button" id="sidebarAdminBtn" class="btn-outline" style="width: 100%;">
+                View Judge Admin Log (/admin)
+              </button>
+            </div>
+            <p style="margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--muted);">
+              Interactive offline demo for judges. No API key or installation required.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Chat column -->
+        <main class="chat-pane">
+          <div id="chatStream" class="chat-stream" aria-live="polite">
+            <section class="welcome-card" aria-label="Welcome to Ticha">
+              <span class="wordmark" aria-label="Ticha">
+                <span class="wordmark-text">Tich</span>
+                <svg class="wordmark-bubble" viewBox="0 0 150 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F" />
+                  <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+                </svg>
+              </span>
+              <p class="welcome-tagline">Lesson plans that know your classroom</p>
+              <p class="welcome-sub">
+                Prototype for teacher testing · KYIC · Offline Interactive Demo for Judges
+              </p>
+            </section>
+          </div>
+
+          <div class="composer">
+            <div id="voiceStatus" class="voice-status hidden" role="status" aria-live="polite"></div>
+            <form id="composerForm" class="composer-form">
+              <input
+                id="composerInput"
+                class="composer-input"
+                type="text"
+                maxlength="240"
+                placeholder="Tap a button above or type a message..."
+                aria-label="Message input"
+              />
+              <button
+                id="micBtn"
+                type="button"
+                class="circle-btn mic-btn hidden"
+                aria-label="Speak lesson topic with microphone"
+                title="Speak topic"
+              >
+                Mic
+              </button>
+              <button
+                id="sendBtn"
+                type="submit"
+                class="circle-btn send-btn"
+                aria-label="Send message"
+                title="Send"
+              >
+                →
+              </button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Hidden /admin Evaluation Log View (accessible via ?admin=1 or About screen) -->
+    <div id="adminView" class="admin-shell no-print hidden">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <button type="button" id="adminBackBtn" class="header-btn" aria-label="Back to Ticha chat">
+            ← Back
+          </button>
+          <h1 class="brand-title" style="font-size: 16px;">Ticha Evaluation Admin (/admin)</h1>
+        </div>
+        <button
+          type="button"
+          id="exportCsvBtn"
+          class="header-btn"
+          style="background: var(--gold); color: var(--ink); font-weight: 700; padding: 0 14px;"
+        >
+          Export CSV
+        </button>
+      </header>
+
+      <main class="admin-main">
+        <div id="adminKpis" class="kpi-grid"></div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <p style="margin: 0; font-size: 12.5px; color: var(--muted);">
+            Anonymous KYIC evaluation logs stored locally in this browser. No names or personal data are saved.
+          </p>
+          <button type="button" id="clearLogsBtn" class="btn-outline" style="color: #b71c1c; border-color: #f2c6c6;">
+            Clear demo logs
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Rating</th>
+                <th>Ticks</th>
+                <th>Edit buttons</th>
+                <th>Comment</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal-backdrop no-print hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="modal-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+          <div>
+            <h2 id="aboutTitle" style="position: absolute; left: -9999px;">About Ticha</h2>
+            <span class="wordmark wordmark-md" aria-label="Ticha">
+              <span class="wordmark-text">Tich</span>
+              <svg class="wordmark-bubble" viewBox="0 0 150 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F" />
+                <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+              </svg>
+            </span>
+            <p style="margin: 6px 0 0; font-size: 12.5px; color: var(--muted);">
+              Lesson plans that know your classroom
+            </p>
+          </div>
+          <button type="button" id="closeAboutBtn" class="btn-outline" style="padding: 0 12px;" aria-label="Close About">
+            Close
+          </button>
+        </div>
+
+        <div class="disclaimer-box">
+          Ticha is a prototype from KYIC for evaluation. Plans are AI-generated drafts and must be reviewed by the teacher. Do not enter children's names or personal information.
+        </div>
+
+        <p style="margin: 14px 0 0; font-size: 13.5px; line-height: 1.55; color: #35524a;">
+          You are viewing the standalone offline Judge Demo (<span style="font-family: monospace;">demo/index.html</span>). It simulates Ticha's full Sierra Leone classroom workflow — guided tap prompts, curriculum alignment, Krio (beta) &amp; multi-grade adaptations, PDF print layout, voice input, Read aloud, and anonymous evaluation logging — with zero server or API key needed.
+        </p>
+
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
+          <button type="button" id="aboutAdminBtn" class="btn-solid" style="width: 100%;">
+            Open Evaluation Admin Log (/admin)
+          </button>
+          <button type="button" id="aboutBackBtn" class="btn-outline" style="width: 100%;">
+            Back to chat
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Print-Only PDF Sheet -->
+    <article id="printSheet" class="print-only">
+      <header style="padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid #0B6B4F;">
+        <span class="wordmark wordmark-md" aria-label="Ticha">
+          <span class="wordmark-text">Tich</span>
+          <svg class="wordmark-bubble" viewBox="0 0 150 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F" />
+            <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+          </svg>
+        </span>
+        <p style="margin: 4px 0 0; font-size: 12px; color: #526B63;">
+          Lesson plans that know your classroom · KYIC Prototype
+        </p>
+        <h1 id="printTitle" style="margin: 12px 0 4px; font-size: 20px;"></h1>
+        <p id="printMeta" style="margin: 0; font-size: 12px; color: #526B63;"></p>
+      </header>
+      <div id="printBody" class="plan-body"></div>
+      <footer style="margin-top: 20px; padding-top: 10px; border-top: 1px solid #D8E6DF; font-size: 11px; color: #526B63;">
+        Ticha is a prototype from KYIC for evaluation. Plans are AI-generated drafts and must be reviewed by the teacher. Do not enter children's names or personal information.
+      </footer>
+    </article>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // --- Constants ---
+        var STORAGE_KEY = 'ticha_judge_demo_logs_v1';
+        var CLASSES = ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6', 'JSS 1', 'JSS 2', 'JSS 3'];
+        var SUBJECTS = ['English', 'Mathematics', 'Integrated Science', 'Social Studies'];
+        var LENGTHS = ['30 min', '40 min', '60 min'];
+        var SIZES = ['Under 30', '30–50', 'Over 50'];
+        var MATERIALS = ['Chalk and board only', 'Some charts and objects', 'Textbooks'];
+        var EDIT_ACTIONS = ['Simpler language', 'Shorter', 'More practice questions', 'Multi-grade version', 'Explain in Krio (beta)'];
+        var TICKS = ['Matches curriculum', 'Easy to use', 'Saved me time', 'Contains an error'];
+
+        var SAMPLE_TOPICS = {
+          English: ['Writing a friendly letter', 'Simple past tense', 'Reading a market story'],
+          Mathematics: ['Adding fractions', 'Counting change in Leones', 'Perimeter of rectangles'],
+          'Integrated Science': ['Parts of a flowering plant', 'Handwashing and hygiene', 'States of matter'],
+          'Social Studies': ['Districts and seasons of Sierra Leone', 'Community helpers', 'National symbols of Sierra Leone']
+        };
+
+        var CHECK_TIPS = [
+          'Check the answers yourself before class.',
+          'Check that the timings match how fast your pupils copy from the board.',
+          'Compare the curriculum link with your official MBSSE syllabus copy.',
+          'Read the questions aloud once to confirm the wording fits your pupils.'
+        ];
+
+        // --- App State ---
+        var step = 'classLevel';
+        var input = {};
+        var latestPlan = null;
+        var latestLogId = null;
+        var tipCounter = 0;
+        var memoryLogs = [];
+        var activeSpeechId = null;
+        var recognition = null;
+        var isListening = false;
+
+        // --- DOM Refs ---
+        var chatView = document.getElementById('chatView');
+        var adminView = document.getElementById('adminView');
+        var chatStream = document.getElementById('chatStream');
+        var sidebarDetails = document.getElementById('sidebarDetails');
+        var composerForm = document.getElementById('composerForm');
+        var composerInput = document.getElementById('composerInput');
+        var micBtn = document.getElementById('micBtn');
+        var voiceStatus = document.getElementById('voiceStatus');
+        var aboutModal = document.getElementById('aboutModal');
+        var adminKpis = document.getElementById('adminKpis');
+        var adminTableBody = document.getElementById('adminTableBody');
+
+        // --- Helpers ---
+        function timeNow() {
+          return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function createAvatarSvg() {
+          var ns = 'http://www.w3.org/2000/svg';
+          var svg = document.createElementNS(ns, 'svg');
+          svg.setAttribute('viewBox', '0 0 150 160');
+          svg.setAttribute('class', 'msg-avatar');
+          svg.setAttribute('aria-hidden', 'true');
+          var path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', 'M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z');
+          path.setAttribute('fill', '#0B6B4F');
+          var txt = document.createElementNS(ns, 'text');
+          txt.setAttribute('x', '66');
+          txt.setAttribute('y', '108');
+          txt.setAttribute('font-family', 'Arial,sans-serif');
+          txt.setAttribute('font-weight', '700');
+          txt.setAttribute('font-size', '100');
+          txt.setAttribute('fill', '#FFD84D');
+          txt.setAttribute('text-anchor', 'middle');
+          txt.textContent = 'α';
+          svg.appendChild(path);
+          svg.appendChild(txt);
+          return svg;
+        }
+
+        function scrollToBottom() {
+          setTimeout(function () {
+            chatStream.scrollTop = chatStream.scrollHeight;
+          }, 30);
+        }
+
+        // --- Storage (localStorage with safe fallback for restricted file:// environments) ---
+        function readLogs() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return memoryLogs.slice();
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return memoryLogs.slice();
+          }
+        }
+
+        function writeLogs(logs) {
+          memoryLogs = logs.slice();
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+          } catch (e) {
+            // In-memory fallback already updated
+          }
+        }
+
+        function createLog(classLevel, subject) {
+          var id = 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          var logs = readLogs();
+          logs.unshift({
+            id: id,
+            timestamp: new Date().toISOString(),
+            classLevel: classLevel,
+            subject: subject,
+            rating: null,
+            ticks: [],
+            comment: '',
+            usedEditButtons: false,
+            editButtonsPressed: []
+          });
+          writeLogs(logs);
+          return id;
+        }
+
+        function saveRating(logId, rating, ticks, comment) {
+          var logs = readLogs();
+          for (var i = 0; i < logs.length; i++) {
+            if (logs[i].id === logId) {
+              logs[i].rating = rating;
+              logs[i].ticks = ticks.slice();
+              logs[i].comment = String(comment || '').trim().slice(0, 250);
+              break;
+            }
+          }
+          writeLogs(logs);
+        }
+
+        function recordEdit(logId, action) {
+          var logs = readLogs();
+          for (var i = 0; i < logs.length; i++) {
+            if (logs[i].id === logId) {
+              logs[i].usedEditButtons = true;
+              if (logs[i].editButtonsPressed.indexOf(action) === -1) {
+                logs[i].editButtonsPressed.push(action);
+              }
+              break;
+            }
+          }
+          writeLogs(logs);
+        }
+
+        function escapeCsvCell(val) {
+          var str = String(val === null || val === undefined ? '' : val);
+          if (/^[=+\-@\t\r]/.test(str)) str = "'" + str;
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+
+        // --- Sidebar Summary ---
+        function renderSidebar() {
+          sidebarDetails.textContent = '';
+          var rows = [
+            ['Class', input.classLevel],
+            ['Subject', input.subject],
+            ['Topic', input.topic],
+            ['Length', input.lessonLength],
+            ['Pupils', input.classSize],
+            ['Materials', input.materials],
+            ['Multi-grade', input.isMultiGrade === undefined ? '' : input.isMultiGrade ? 'Yes (multi-grade)' : 'No (single grade)']
+          ];
+          rows.forEach(function (pair) {
+            var row = document.createElement('div');
+            row.className = 'detail-row';
+            var lbl = document.createElement('span');
+            lbl.className = 'detail-label';
+            lbl.textContent = pair[0];
+            var val = document.createElement('span');
+            val.className = 'detail-value' + (pair[1] ? '' : ' empty');
+            val.textContent = pair[1] || 'Not selected yet';
+            row.appendChild(lbl);
+            row.appendChild(val);
+            sidebarDetails.appendChild(row);
+          });
+        }
+
+        // --- Sierra Leone Curriculum-Aware Demo Plan Generator ---
+        function lookupCurriculum(classLevel, subject, topic) {
+          var lower = String(topic || '').toLowerCase();
+          var isJss = classLevel.indexOf('JSS') === 0;
+          var isLower = classLevel === 'Primary 1' || classLevel === 'Primary 2' || classLevel === 'Primary 3';
+
+          if (subject === 'Mathematics') {
+            if (lower.indexOf('fraction') !== -1 || lower.indexOf('decimal') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Mathematics: Fractions, Decimals and Percentages.';
+            }
+            if (lower.indexOf('money') !== -1 || lower.indexOf('leone') !== -1 || lower.indexOf('count') !== -1 || lower.indexOf('add') !== -1 || lower.indexOf('subtract') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Mathematics: Basic Operations and Everyday Money.';
+            }
+            if (lower.indexOf('perimeter') !== -1 || lower.indexOf('area') !== -1 || lower.indexOf('shape') !== -1 || lower.indexOf('angle') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Mathematics: Geometry and Measurement.';
+            }
+            if (isJss && (lower.indexOf('algebra') !== -1 || lower.indexOf('equation') !== -1 || lower.indexOf('ratio') !== -1)) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Mathematics (JSS): Number and Algebra.';
+            }
+          }
+          if (subject === 'English') {
+            if (lower.indexOf('letter') !== -1 || lower.indexOf('essay') !== -1 || lower.indexOf('story') !== -1 || lower.indexOf('writ') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — English Language: Composition and Writing.';
+            }
+            if (lower.indexOf('tense') !== -1 || lower.indexOf('noun') !== -1 || lower.indexOf('verb') !== -1 || lower.indexOf('grammar') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — English Language: Grammar and Usage.';
+            }
+            if (lower.indexOf('read') !== -1 || lower.indexOf('comprehension') !== -1 || lower.indexOf('phonics') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — English Language: ' + (isLower ? 'Phonics and Early Reading.' : 'Reading Comprehension.');
+            }
+          }
+          if (subject === 'Integrated Science') {
+            if (lower.indexOf('plant') !== -1 || lower.indexOf('seed') !== -1 || lower.indexOf('crop') !== -1 || lower.indexOf('soil') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Integrated Science: Plants and Agriculture.';
+            }
+            if (lower.indexOf('hygiene') !== -1 || lower.indexOf('hand') !== -1 || lower.indexOf('health') !== -1 || lower.indexOf('malaria') !== -1 || lower.indexOf('water') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Integrated Science: Personal Health and Hygiene.';
+            }
+            if (lower.indexOf('matter') !== -1 || lower.indexOf('solid') !== -1 || lower.indexOf('liquid') !== -1 || lower.indexOf('mixture') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Integrated Science: Matter and Changes.';
+            }
+          }
+          if (subject === 'Social Studies') {
+            if (lower.indexOf('district') !== -1 || lower.indexOf('season') !== -1 || lower.indexOf('river') !== -1 || lower.indexOf('sierra leone') !== -1 || lower.indexOf('geography') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Social Studies: Geography of Sierra Leone.';
+            }
+            if (lower.indexOf('symbol') !== -1 || lower.indexOf('flag') !== -1 || lower.indexOf('citizen') !== -1 || lower.indexOf('government') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Social Studies: Civics and Citizenship.';
+            }
+            if (lower.indexOf('family') !== -1 || lower.indexOf('community') !== -1 || lower.indexOf('helper') !== -1 || lower.indexOf('market') !== -1) {
+              return 'Sierra Leone Basic Education Curriculum (curriculum.txt) — Social Studies: Family, Community and Economic Activities.';
+            }
+          }
+          return 'General guidance, check the curriculum — Check the official curriculum (topic not matched directly in loaded curriculum.txt).';
+        }
+
+        function buildPlan(cfg, variant) {
+          var totalMins = cfg.lessonLength === '60 min' ? 60 : cfg.lessonLength === '40 min' ? 40 : 30;
+          var introMins = 5;
+          var assessMins = totalMins === 30 ? 5 : 8;
+          var groupMins = totalMins === 60 ? 15 : totalMins === 40 ? 10 : 7;
+          var mainMins = totalMins - introMins - groupMins - assessMins;
+          var step1Mins = Math.round(mainMins * 0.45);
+          var step2Mins = mainMins - step1Mins;
+
+          var isLarge = cfg.classSize === 'Over 50';
+          var isMulti = cfg.isMultiGrade || variant === 'Multi-grade version';
+          var topic = cfg.topic || 'Everyday classroom practice';
+          var tip = CHECK_TIPS[tipCounter % CHECK_TIPS.length];
+          tipCounter += 1;
+
+          var materialsText =
+            cfg.materials === 'Chalk and board only'
+              ? 'Chalk, blackboard, exercise books, and simple counters from the school yard (small stones or sticks) if pupils bring 5 each.'
+              : cfg.materials === 'Textbooks'
+                ? 'Class textbooks (shared 1 between 2–3 pupils on a bench), chalk, blackboard, and bottle tops or leaves from outside.'
+                : 'Blackboard, chalk, hand-drawn chart, bottle tops, stones, and local leaves or items from a nearby market.';
+
+          var sizeNote = isLarge
+            ? 'Because there are over 50 pupils, use chorus call-and-response, ask bench leaders to check neighbours, and write large clear examples on the top half of the board.'
+            : cfg.classSize === '30–50'
+              ? 'With 30–50 pupils, use quick pair checks on each bench and call on pupils from both the front and back rows.'
+              : 'With under 30 pupils, walk between desks to check individual exercise books during guided practice.';
+
+          var localExample =
+            cfg.subject === 'Mathematics'
+              ? 'buying mangoes, groundnuts, or rice at Bo or Lumley market using Leones (SLE)'
+              : cfg.subject === 'Integrated Science'
+                ? 'observing cassava leaves, clean drinking water, and soil in the school yard'
+                : cfg.subject === 'Social Studies'
+                  ? 'daily life in Freetown and provincial towns such as Bo, Kenema, and Makeni'
+                  : 'a short story about helping at a family market stall in Freetown or the provinces';
+
+          var sections = [
+            { title: 'Curriculum link', items: [lookupCurriculum(cfg.classLevel, cfg.subject, topic)] },
+            {
+              title: 'Learning objectives',
+              items: [
+                'Explain the key idea of "' + topic + '" in simple words.',
+                'Apply "' + topic + '" to an everyday Sierra Leonean example (' + localExample + ').',
+                isMulti
+                  ? 'Complete a grade-matched practice task (core task for younger pupils, extension for older pupils).'
+                  : 'Answer at least 3 quick check questions accurately by the end of the lesson.'
+              ]
+            },
+            {
+              title: 'Prior knowledge to check',
+              items: [
+                'Ask 2 quick hands-up questions linking yesterday\'s ' + cfg.subject + ' lesson to "' + topic + '".',
+                'Check if pupils recognize key words from everyday life in Sierra Leone.'
+              ]
+            },
+            { title: 'Materials', items: [materialsText] },
+            {
+              title: 'Introduction (' + introMins + ' min)',
+              items: [
+                'Start with a short local hook about ' + localExample + ' to spark interest.',
+                'Write the topic "' + topic + '" clearly on the board and state what pupils will learn today.'
+              ]
+            },
+            {
+              title: 'Main activities (' + mainMins + ' min)',
+              items: [
+                'Step 1 (' + step1Mins + ' min) — Teacher demonstration: Model 2 clear examples of "' + topic + '" on the board step by step. ' + sizeNote,
+                'Step 2 (' + step2Mins + ' min) — Guided practice: Work through 2 more examples together as a class before pupils try one in their exercise books.'
+              ]
+            },
+            {
+              title: 'Group or pair activity (' + groupMins + ' min)',
+              items: [
+                'Turn-and-talk on the same bench (pairs or groups of 4 so no furniture needs moving): Pupils solve 2 practical "' + topic + '" prompts using local examples and share one answer with the class.'
+              ]
+            },
+            {
+              title: 'Quick assessment (' + assessMins + ' min)',
+              items: [
+                'Q1: What is one main rule or idea we learned today about "' + topic + '"? (Answer: Accept a clear restatement of today\'s board rule.)',
+                'Q2: Give one example of "' + topic + '" from a Sierra Leone market, home, or school yard. (Answer: Any accurate local example matching the lesson.)',
+                'Q3: Solve/explain the board check example using today\'s steps. (Answer: Verify step-by-step on the board together.)'
+              ]
+            },
+            {
+              title: 'Homework',
+              items: [
+                'No internet needed: Ask an adult or older sibling at home for one everyday example linked to "' + topic + '" and write or draw 2 short lines in your exercise book.'
+              ]
+            },
+            {
+              title: 'Teacher notes',
+              items: [
+                'Common mistake: Pupils rush the final step or copy without checking meaning. Pause and ask "Why?" before writing the answer on the board.',
+                'Support tip: Repeat the key rule slowly twice and let a confident pupil explain it in simple terms to the class.'
+              ]
+            }
+          ];
+
+          // Apply genuine adaptations for the 5 quick-reply edit buttons
+          if (variant === 'Simpler language') {
+            sections[1].items = [
+              'Say what "' + topic + '" means in easy words.',
+              'Use "' + topic + '" in a simple example from home or the market.'
+            ];
+            sections[5].items = [
+              'Step 1 (' + step1Mins + ' min): Show 1 easy example on the board. Speak slowly. Ask the class to repeat the key step.',
+              'Step 2 (' + step2Mins + ' min): Do 1 example together. Check hands up so everyone follows.'
+            ];
+            sections[6].items = [
+              'Talk with the pupil next to you for ' + groupMins + ' min. Do 1 short question together.'
+            ];
+          } else if (variant === 'Shorter') {
+            sections = sections.map(function (sec) {
+              return { title: sec.title, items: [sec.items[0]] };
+            });
+          } else if (variant === 'More practice questions') {
+            sections[7].items.push(
+              'Q4 (Market link): A trader at Kenema market shares items equally using "' + topic + '". Show the steps. (Answer: Walk through the worked steps on the board.)',
+              'Q5 (Challenge): Spot and fix the mistake in the teacher\'s sample on the board. (Answer: Pupils identify the missed step and correct it.)'
+            );
+            sections[8].items.push(
+              'Extra home practice: Write 2 more short examples of "' + topic + '" using items around your house (rice cups, mangoes, or bottle tops).'
+            );
+          } else if (variant === 'Multi-grade version' || cfg.isMultiGrade) {
+            sections[5].items.push(
+              'Multi-grade split — Group A (younger grade): Practice basic identification or 1-step "' + topic + '" examples using bottle tops or board drawings.',
+              'Multi-grade split — Group B (older grade): Complete 2-step word problems or write 3 full sentences applying "' + topic + '" while you check Group A.'
+            );
+          }
+
+          if (variant === 'Explain in Krio (beta)') {
+            sections[4].items.push(
+              'Krio (beta) classroom prompt: "Tide wi de lan bɔt ' + topic + '. Mek wi luk wan eksampul frɔm makit ɛn wi kɔmyuniti."'
+            );
+            sections[5].items.push(
+              'Krio (beta) check-in: "Una ɔndastand di fɔs step? If yu nɔ shɔ, es yu an mek wi du am bak togɛda." (Beta — please review Krio wording before class.)'
+            );
+            sections[6].items.push(
+              'Krio (beta) pair instruction: "Tɔk wit yu padi we sidɔm nia yu fɔ du dis smɔl wɔk togɛda."'
+            );
+          }
+
+          return {
+            meta: Object.assign({}, cfg),
+            variant: variant || null,
+            sections: sections,
+            tip: tip,
+            draftLine: 'This is a draft. Please review it before use.'
+          };
+        }
+
+        function planToPlainText(plan) {
+          var lines = [];
+          lines.push(plan.meta.classLevel + ' · ' + plan.meta.subject + ' · ' + plan.meta.topic + ' (' + plan.meta.lessonLength + ')');
+          lines.push('');
+          plan.sections.forEach(function (sec) {
+            lines.push(sec.title + ':');
+            sec.items.forEach(function (item) {
+              lines.push('- ' + item);
+            });
+            lines.push('');
+          });
+          lines.push('Tip to check this draft: ' + plan.tip);
+          lines.push(plan.draftLine);
+          return lines.join('\n');
+        }
+
+        function renderPlanBodyInto(container, plan) {
+          container.textContent = '';
+          plan.sections.forEach(function (sec) {
+            var block = document.createElement('div');
+            var heading = document.createElement('div');
+            heading.className = 'plan-section-title';
+            heading.textContent = sec.title + ':';
+            block.appendChild(heading);
+
+            sec.items.forEach(function (item) {
+              var row = document.createElement('div');
+              row.className = 'plan-bullet';
+              var dot = document.createElement('span');
+              dot.className = 'plan-bullet-dot';
+              dot.setAttribute('aria-hidden', 'true');
+              dot.textContent = '•';
+              var span = document.createElement('span');
+              span.textContent = item;
+              row.appendChild(dot);
+              row.appendChild(span);
+              block.appendChild(row);
+            });
+            container.appendChild(block);
+          });
+
+          var tipDiv = document.createElement('div');
+          tipDiv.className = 'plan-tip';
+          var tipStrong = document.createElement('strong');
+          tipStrong.textContent = 'Tip to check this draft: ';
+          tipDiv.appendChild(tipStrong);
+          tipDiv.appendChild(document.createTextNode(plan.tip));
+          container.appendChild(tipDiv);
+
+          var draftP = document.createElement('div');
+          draftP.className = 'plan-draft-note';
+          draftP.textContent = plan.draftLine;
+          container.appendChild(draftP);
+        }
+
+        // --- Chat Rendering ---
+        function removeQuickReplies() {
+          var existing = chatStream.querySelectorAll('.quick-replies');
+          for (var i = 0; i < existing.length; i++) {
+            existing[i].remove();
+          }
+        }
+
+        function addTextMessage(sender, text) {
+          var row = document.createElement('div');
+          row.className = 'msg-row ' + sender;
+          if (sender === 'assistant') {
+            row.appendChild(createAvatarSvg());
+          }
+          var bubble = document.createElement('div');
+          bubble.className = 'bubble ' + sender;
+
+          var body = document.createElement('div');
+          body.className = 'bubble-text';
+          body.textContent = text;
+          bubble.appendChild(body);
+
+          var ts = document.createElement('div');
+          ts.className = 'bubble-time';
+          ts.textContent = timeNow();
+          bubble.appendChild(ts);
+
+          row.appendChild(bubble);
+          chatStream.appendChild(row);
+          scrollToBottom();
+        }
+
+        function addPlanMessage(plan, logIdForRating) {
+          var msgId = 'plan_' + Date.now();
+          var row = document.createElement('div');
+          row.className = 'msg-row assistant';
+          row.appendChild(createAvatarSvg());
+
+          var bubble = document.createElement('div');
+          bubble.className = 'bubble assistant';
+
+          var metaLine = document.createElement('div');
+          metaLine.className = 'plan-meta';
+          var parts = [plan.meta.classLevel, plan.meta.subject, plan.meta.lessonLength, plan.meta.classSize + ' pupils'];
+          if (plan.variant) parts.push(plan.variant);
+          metaLine.textContent = parts.join(' · ');
+          bubble.appendChild(metaLine);
+
+          var body = document.createElement('div');
+          body.className = 'plan-body';
+          renderPlanBodyInto(body, plan);
+          bubble.appendChild(body);
+
+          // Plan utility buttons: Copy, Save as PDF, Read aloud
+          var actions = document.createElement('div');
+          actions.className = 'plan-actions';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'tool-btn';
+          copyBtn.textContent = 'Copy';
+          copyBtn.addEventListener('click', function () {
+            var text = planToPlainText(plan);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(function () {
+                copyBtn.textContent = 'Copied';
+                setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+              });
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+            }
+          });
+          actions.appendChild(copyBtn);
+
+          var pdfBtn = document.createElement('button');
+          pdfBtn.type = 'button';
+          pdfBtn.className = 'tool-btn';
+          pdfBtn.textContent = 'Save as PDF';
+          pdfBtn.addEventListener('click', function () {
+            document.getElementById('printTitle').textContent = plan.meta.topic || 'Lesson Plan Draft';
+            var pMeta = [plan.meta.classLevel, plan.meta.subject, plan.meta.lessonLength, plan.meta.classSize + ' pupils', plan.meta.materials];
+            if (plan.meta.isMultiGrade) pMeta.push('Multi-grade');
+            document.getElementById('printMeta').textContent = pMeta.join(' · ');
+            renderPlanBodyInto(document.getElementById('printBody'), plan);
+            window.print();
+          });
+          actions.appendChild(pdfBtn);
+
+          if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+            var readBtn = document.createElement('button');
+            readBtn.type = 'button';
+            readBtn.className = 'tool-btn';
+            readBtn.textContent = 'Read aloud';
+            readBtn.addEventListener('click', function () {
+              if (activeSpeechId === msgId) {
+                window.speechSynthesis.cancel();
+                activeSpeechId = null;
+                readBtn.textContent = 'Read aloud';
+                readBtn.classList.remove('active');
+                return;
+              }
+              window.speechSynthesis.cancel();
+              var utter = new SpeechSynthesisUtterance(planToPlainText(plan));
+              utter.lang = 'en-GB';
+              utter.rate = 0.96;
+              activeSpeechId = msgId;
+              readBtn.textContent = 'Stop reading';
+              readBtn.classList.add('active');
+              utter.onend = function () {
+                activeSpeechId = null;
+                readBtn.textContent = 'Read aloud';
+                readBtn.classList.remove('active');
+              };
+              window.speechSynthesis.speak(utter);
+            });
+            actions.appendChild(readBtn);
+          }
+
+          bubble.appendChild(actions);
+
+          var ts = document.createElement('div');
+          ts.className = 'bubble-time';
+          ts.textContent = timeNow();
+          bubble.appendChild(ts);
+
+          row.appendChild(bubble);
+          chatStream.appendChild(row);
+
+          if (logIdForRating) {
+            addRatingCard(logIdForRating);
+          }
+          scrollToBottom();
+        }
+
+        function addRatingCard(logId) {
+          var selectedRating = 0;
+          var selectedTicks = [];
+
+          var form = document.createElement('form');
+          form.className = 'rating-card';
+
+          var hdr = document.createElement('div');
+          hdr.className = 'rating-header';
+          var h3 = document.createElement('h3');
+          h3.className = 'rating-title';
+          h3.textContent = 'Rate this plan (anonymous)';
+          var savedBadge = document.createElement('span');
+          savedBadge.className = 'rating-saved hidden';
+          savedBadge.textContent = 'Saved';
+          hdr.appendChild(h3);
+          hdr.appendChild(savedBadge);
+          form.appendChild(hdr);
+
+          var starsRow = document.createElement('div');
+          starsRow.className = 'stars-row';
+          var starButtons = [];
+          var ratingNum = document.createElement('span');
+          ratingNum.style.cssText = 'margin-left: 6px; font-size: 12px; font-weight: 700; color: var(--muted);';
+
+          function paintStars() {
+            starButtons.forEach(function (btn, idx) {
+              btn.classList.toggle('filled', idx + 1 <= selectedRating);
+            });
+            ratingNum.textContent = selectedRating > 0 ? selectedRating + '/5' : '';
+          }
+
+          for (var s = 1; s <= 5; s++) {
+            (function (val) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'star-btn';
+              btn.setAttribute('aria-label', val + ' out of 5 stars');
+              btn.textContent = '★';
+              btn.addEventListener('click', function () {
+                selectedRating = val;
+                savedBadge.classList.add('hidden');
+                submitBtn.disabled = false;
+                paintStars();
+              });
+              starButtons.push(btn);
+              starsRow.appendChild(btn);
+            })(s);
+          }
+          starsRow.appendChild(ratingNum);
+          form.appendChild(starsRow);
+
+          var ticksGrid = document.createElement('div');
+          ticksGrid.className = 'ticks-grid';
+          TICKS.forEach(function (tick) {
+            var lbl = document.createElement('label');
+            lbl.className = 'tick-label';
+            var cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.addEventListener('change', function () {
+              savedBadge.classList.add('hidden');
+              if (cb.checked) {
+                if (selectedTicks.indexOf(tick) === -1) selectedTicks.push(tick);
+                lbl.classList.add('checked');
+              } else {
+                selectedTicks = selectedTicks.filter(function (t) { return t !== tick; });
+                lbl.classList.remove('checked');
+              }
+            });
+            var sp = document.createElement('span');
+            sp.textContent = tick;
+            lbl.appendChild(cb);
+            lbl.appendChild(sp);
+            ticksGrid.appendChild(lbl);
+          });
+          form.appendChild(ticksGrid);
+
+          var submitRow = document.createElement('div');
+          submitRow.className = 'rating-submit-row';
+          var noteInput = document.createElement('input');
+          noteInput.type = 'text';
+          noteInput.className = 'rating-input';
+          noteInput.maxLength = 250;
+          noteInput.placeholder = 'Optional note (do not enter any names)';
+          var submitBtn = document.createElement('button');
+          submitBtn.type = 'submit';
+          submitBtn.className = 'btn-solid';
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Save rating';
+          submitRow.appendChild(noteInput);
+          submitRow.appendChild(submitBtn);
+          form.appendChild(submitRow);
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (selectedRating < 1) return;
+            saveRating(logId, selectedRating, selectedTicks, noteInput.value);
+            savedBadge.classList.remove('hidden');
+            submitBtn.textContent = 'Update rating';
+          });
+
+          chatStream.appendChild(form);
+        }
+
+        function showQuickReplies(caption, options) {
+          removeQuickReplies();
+          if (!options || options.length === 0) return;
+
+          var wrap = document.createElement('div');
+          wrap.className = 'quick-replies';
+
+          if (caption) {
+            var cap = document.createElement('p');
+            cap.className = 'quick-caption';
+            cap.textContent = caption;
+            wrap.appendChild(cap);
+          }
+
+          var grid = document.createElement('div');
+          grid.className = 'quick-grid';
+          options.forEach(function (opt) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quick-btn' + (opt.primary ? ' primary' : '');
+            btn.textContent = opt.label;
+            btn.addEventListener('click', function () {
+              handleChoice(opt.value, opt.label);
+            });
+            grid.appendChild(btn);
+          });
+          wrap.appendChild(grid);
+          chatStream.appendChild(wrap);
+          scrollToBottom();
+        }
+
+        function updateComposerHint() {
+          if (step === 'topic') {
+            composerInput.placeholder = 'Type your lesson topic (or tap a sample above)...';
+            micBtn.classList.add('highlight');
+          } else if (step === 'complete') {
+            composerInput.placeholder = 'Ask to adjust this plan...';
+            micBtn.classList.remove('highlight');
+          } else {
+            composerInput.placeholder = 'Tap a button above or type a message...';
+            micBtn.classList.remove('highlight');
+          }
+        }
+
+        // --- Guided Flow Controller ---
+        function handleChoice(value, label) {
+          if (step === 'classLevel') {
+            input.classLevel = value;
+            step = 'subject';
+            renderSidebar();
+            addTextMessage('teacher', label);
+            addTextMessage('assistant', 'Great, ' + label + '. Which subject are you teaching?');
+            showQuickReplies('Tap the subject:', SUBJECTS.map(function (s) { return { label: s, value: s }; }));
+            updateComposerHint();
+            return;
+          }
+
+          if (step === 'subject') {
+            input.subject = value;
+            step = 'topic';
+            renderSidebar();
+            addTextMessage('teacher', label);
+            addTextMessage(
+              'assistant',
+              'What is the lesson topic for ' + input.classLevel + ' ' + label + '?\n\nType any topic below, use the microphone button if available, or tap a sample Sierra Leone topic below. Please do not enter pupils\' names.'
+            );
+            var samples = SAMPLE_TOPICS[value] || [];
+            showQuickReplies('Or tap a sample topic for this demo:', samples.map(function (t) { return { label: t, value: t }; }));
+            updateComposerHint();
+            composerInput.focus();
+            return;
+          }
+
+          if (step === 'topic') {
+            input.topic = value;
+            step = 'lessonLength';
+            renderSidebar();
+            addTextMessage('teacher', label);
+            addTextMessage('assistant', 'How long is the lesson?');
+            showQuickReplies('Tap lesson length:', LENGTHS.map(function (l) { return { label: l, value: l }; }));
+            updateComposerHint();
+            return;
+          }
+
+          if (step === 'lessonLength') {
+            input.lessonLength = value;
+            step = 'classSize';
+            renderSidebar();
+            addTextMessage('teacher', label);
+            addTextMessage('assistant', 'Now a few quick questions about your classroom.\n\nHow many pupils are in the class?');
+            showQuickReplies('Tap number of pupils:', SIZES.map(function (sz) { return { label: sz, value: sz }; }));
+            updateComposerHint();
+            return;
+          }
+
+          if (step === 'classSize') {
+            input.classSize = value;
+            step = 'materials';
+            renderSidebar();
+            addTextMessage('teacher', label);
+            addTextMessage('assistant', 'What materials do you have available for this lesson?');
+            showQuickReplies('Tap available materials:', MATERIALS.map(function (m) { return { label: m, value: m }; }));
+            updateComposerHint();
+            return;
+          }
+
+          if (step === 'materials') {
+            input.materials = value;
+            step = 'isMultiGrade';
+            renderSidebar();
+            addTextMessage('teacher', label);
+            addTextMessage('assistant', 'Is this a multi-grade class (more than one grade in the same room)?');
+            showQuickReplies('Tap one option:', [
+              { label: 'No (single grade)', value: 'no' },
+              { label: 'Yes (multi-grade)', value: 'yes' }
+            ]);
+            updateComposerHint();
+            return;
+          }
+
+          if (step === 'isMultiGrade') {
+            input.isMultiGrade = value === 'yes';
+            step = 'complete';
+            renderSidebar();
+            removeQuickReplies();
+            addTextMessage('teacher', label);
+            updateComposerHint();
+
+            // Brief realistic drafting pause so judges see the WhatsApp flow clearly
+            var typingRow = document.createElement('div');
+            typingRow.className = 'msg-row assistant';
+            typingRow.appendChild(createAvatarSvg());
+            var typingBubble = document.createElement('div');
+            typingBubble.className = 'bubble assistant';
+            typingBubble.style.color = 'var(--muted)';
+            typingBubble.textContent = 'Drafting your lesson plan...';
+            typingRow.appendChild(typingBubble);
+            chatStream.appendChild(typingRow);
+            scrollToBottom();
+
+            setTimeout(function () {
+              typingRow.remove();
+              latestPlan = buildPlan(input, null);
+              latestLogId = createLog(input.classLevel, input.subject);
+              addPlanMessage(latestPlan, latestLogId);
+              showPostPlanButtons();
+            }, 420);
+            return;
+          }
+
+          if (step === 'complete') {
+            if (value === '__NEW__') {
+              resetChat();
+              return;
+            }
+            if (EDIT_ACTIONS.indexOf(value) !== -1 && latestPlan) {
+              removeQuickReplies();
+              addTextMessage('teacher', label);
+              if (latestLogId) recordEdit(latestLogId, value);
+              setTimeout(function () {
+                latestPlan = buildPlan(input, value);
+                addPlanMessage(latestPlan, null);
+                showPostPlanButtons();
+              }, 300);
+            }
+          }
+        }
+
+        function showPostPlanButtons() {
+          var opts = EDIT_ACTIONS.map(function (act) { return { label: act, value: act }; });
+          opts.push({ label: 'New lesson', value: '__NEW__', primary: true });
+          showQuickReplies('Adjust this draft or start fresh:', opts);
+        }
+
+        function resetChat() {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          activeSpeechId = null;
+          step = 'classLevel';
+          input = {};
+          latestPlan = null;
+          latestLogId = null;
+          renderSidebar();
+
+          // Keep the welcome card, remove prior messages
+          while (chatStream.children.length > 1) {
+            chatStream.removeChild(chatStream.lastElementChild);
+          }
+
+          addTextMessage('assistant', 'Welcome to Ticha. I help you plan lessons for your class.\n\nFirst, which class are you teaching?');
+          showQuickReplies('Tap your class:', CLASSES.map(function (c) { return { label: c, value: c }; }));
+          updateComposerHint();
+        }
+
+        // --- Free-text composer handling (with off-topic guardrail simulation) ---
+        composerForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = composerInput.value.trim();
+          if (!text) return;
+          composerInput.value = '';
+
+          if (step === 'topic') {
+            handleChoice(text, text);
+            return;
+          }
+
+          if (step === 'classLevel') {
+            var matchedClass = CLASSES.find(function (c) { return c.toLowerCase() === text.toLowerCase(); });
+            if (matchedClass) { handleChoice(matchedClass, matchedClass); return; }
+          }
+
+          if (step === 'subject') {
+            var matchedSub = SUBJECTS.find(function (s) { return s.toLowerCase() === text.toLowerCase(); });
+            if (matchedSub) { handleChoice(matchedSub, matchedSub); return; }
+          }
+
+          addTextMessage('teacher', text);
+
+          // Simulate Ticha's strict lesson-planning scope guardrail
+          var lower = text.toLowerCase();
+          var lessonKeywords = ['lesson', 'class', 'pupil', 'student', 'teach', 'homework', 'question', 'krio', 'short', 'simple', 'grade', 'topic', 'math', 'science', 'english', 'social', 'example', 'activity'];
+          var isLessonRelated = lessonKeywords.some(function (kw) { return lower.indexOf(kw) !== -1; });
+
+          if (!isLessonRelated) {
+            addTextMessage(
+              'assistant',
+              'I can only help with lesson planning for primary and junior secondary classrooms in Sierra Leone. Please tap one of the lesson options or tap "New lesson" to continue.'
+            );
+            return;
+          }
+
+          if (latestPlan) {
+            if (lower.indexOf('krio') !== -1) { handleChoice('Explain in Krio (beta)', 'Explain in Krio (beta)'); return; }
+            if (lower.indexOf('short') !== -1) { handleChoice('Shorter', 'Shorter'); return; }
+            if (lower.indexOf('simple') !== -1) { handleChoice('Simpler language', 'Simpler language'); return; }
+            if (lower.indexOf('question') !== -1 || lower.indexOf('homework') !== -1) { handleChoice('More practice questions', 'More practice questions'); return; }
+            if (lower.indexOf('multi') !== -1) { handleChoice('Multi-grade version', 'Multi-grade version'); return; }
+            addTextMessage(
+              'assistant',
+              'In the full Gemini-powered app, Ticha customizes your plan from any teaching follow-up. In this offline judge demo, tap any quick-reply button below ("Simpler language", "Shorter", "More practice questions", "Multi-grade version", or "Explain in Krio (beta)") to see live plan revisions.\n\nThis is a draft. Please review it before use.'
+            );
+            showPostPlanButtons();
+          } else {
+            addTextMessage('assistant', 'Please tap one of the options above so I can tailor your lesson plan to your classroom.');
+          }
+        });
+
+        // --- Optional Browser Voice Input (SpeechRecognition) ---
+        var SpeechCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechCtor) {
+          micBtn.classList.remove('hidden');
+          micBtn.addEventListener('click', function () {
+            if (isListening && recognition) {
+              recognition.stop();
+              return;
+            }
+            try {
+              recognition = new SpeechCtor();
+              recognition.lang = 'en-GB';
+              recognition.interimResults = false;
+              recognition.continuous = false;
+              isListening = true;
+              micBtn.classList.add('listening');
+              micBtn.textContent = 'Stop';
+              voiceStatus.textContent = 'Listening... speak your lesson topic clearly, then tap Send.';
+              voiceStatus.classList.remove('hidden');
+
+              recognition.onresult = function (evt) {
+                var phrase = evt.results[0] && evt.results[0][0] ? evt.results[0][0].transcript.trim() : '';
+                if (phrase) {
+                  composerInput.value = composerInput.value ? composerInput.value + ' ' + phrase : phrase;
+                  composerInput.focus();
+                }
+              };
+              recognition.onerror = function () {
+                voiceStatus.textContent = 'Voice input unavailable here. You can type your topic or tap a sample above.';
+              };
+              recognition.onend = function () {
+                isListening = false;
+                micBtn.classList.remove('listening');
+                micBtn.textContent = 'Mic';
+                setTimeout(function () { voiceStatus.classList.add('hidden'); }, 2200);
+              };
+              recognition.start();
+            } catch (e) {
+              isListening = false;
+            }
+          });
+        }
+
+        // --- Hidden /admin Evaluation Log Dashboard ---
+        function renderAdminView() {
+          var logs = readLogs();
+          var rated = logs.filter(function (l) { return typeof l.rating === 'number' && l.rating > 0; });
+          var avg = rated.length > 0
+            ? (rated.reduce(function (sum, l) { return sum + l.rating; }, 0) / rated.length).toFixed(2) + ' / 5'
+            : '—';
+          var usedEdits = logs.filter(function (l) { return l.usedEditButtons; }).length;
+          var savedTime = logs.filter(function (l) { return l.ticks.indexOf('Saved me time') !== -1; }).length;
+
+          adminKpis.textContent = '';
+          [
+            ['Plans logged', String(logs.length)],
+            ['Average rating', avg],
+            ['Used edit buttons', String(usedEdits)],
+            ['Ticked "Saved me time"', String(savedTime)]
+          ].forEach(function (item) {
+            var card = document.createElement('div');
+            card.className = 'kpi-card';
+            var lbl = document.createElement('p');
+            lbl.className = 'kpi-label';
+            lbl.textContent = item[0];
+            var val = document.createElement('p');
+            val.className = 'kpi-val';
+            val.textContent = item[1];
+            card.appendChild(lbl);
+            card.appendChild(val);
+            adminKpis.appendChild(card);
+          });
+
+          adminTableBody.textContent = '';
+          if (logs.length === 0) {
+            var trEmpty = document.createElement('tr');
+            var tdEmpty = document.createElement('td');
+            tdEmpty.colSpan = 7;
+            tdEmpty.style.cssText = 'text-align: center; padding: 28px; color: var(--muted);';
+            tdEmpty.textContent = 'No evaluation entries recorded yet. Generate a lesson plan and rate it in Ticha to see rows appear here.';
+            trEmpty.appendChild(tdEmpty);
+            adminTableBody.appendChild(trEmpty);
+            return;
+          }
+
+          logs.forEach(function (entry) {
+            var tr = document.createElement('tr');
+            var cells = [
+              new Date(entry.timestamp).toLocaleString(),
+              entry.classLevel,
+              entry.subject,
+              entry.rating ? entry.rating + ' / 5' : 'Unrated',
+              entry.ticks.length ? entry.ticks.join(' · ') : '—',
+              entry.usedEditButtons ? entry.editButtonsPressed.join(' · ') : 'No',
+              entry.comment || '—'
+            ];
+            cells.forEach(function (text) {
+              var td = document.createElement('td');
+              td.textContent = text;
+              tr.appendChild(td);
+            });
+            adminTableBody.appendChild(tr);
+          });
+        }
+
+        function openAdmin() {
+          aboutModal.classList.add('hidden');
+          chatView.classList.add('hidden');
+          adminView.classList.remove('hidden');
+          renderAdminView();
+        }
+
+        function closeAdmin() {
+          adminView.classList.add('hidden');
+          chatView.classList.remove('hidden');
+        }
+
+        document.getElementById('exportCsvBtn').addEventListener('click', function () {
+          var logs = readLogs();
+          var headers = ['Timestamp', 'Class', 'Subject', 'Rating (1-5)', 'Matches curriculum', 'Easy to use', 'Saved me time', 'Contains an error', 'Used edit buttons', 'Edit buttons pressed', 'Comment'];
+          var lines = [headers.map(escapeCsvCell).join(',')];
+          logs.forEach(function (l) {
+            lines.push([
+              l.timestamp,
+              l.classLevel,
+              l.subject,
+              l.rating || '',
+              l.ticks.indexOf('Matches curriculum') !== -1 ? 'Yes' : 'No',
+              l.ticks.indexOf('Easy to use') !== -1 ? 'Yes' : 'No',
+              l.ticks.indexOf('Saved me time') !== -1 ? 'Yes' : 'No',
+              l.ticks.indexOf('Contains an error') !== -1 ? 'Yes' : 'No',
+              l.usedEditButtons ? 'Yes' : 'No',
+              l.editButtonsPressed.join('; '),
+              l.comment
+            ].map(escapeCsvCell).join(','));
+          });
+          var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'ticha-demo-evaluation-logs.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('clearLogsBtn').addEventListener('click', function () {
+          writeLogs([]);
+          renderAdminView();
+        });
+
+        // --- Navigation & Modal Wiring ---
+        document.getElementById('newBtn').addEventListener('click', resetChat);
+        document.getElementById('sidebarNewBtn').addEventListener('click', resetChat);
+        document.getElementById('aboutBtn').addEventListener('click', function () { aboutModal.classList.remove('hidden'); });
+        document.getElementById('closeAboutBtn').addEventListener('click', function () { aboutModal.classList.add('hidden'); });
+        document.getElementById('aboutBackBtn').addEventListener('click', function () { aboutModal.classList.add('hidden'); });
+        aboutModal.addEventListener('click', function (e) { if (e.target === aboutModal) aboutModal.classList.add('hidden'); });
+        document.getElementById('sidebarAdminBtn').addEventListener('click', openAdmin);
+        document.getElementById('aboutAdminBtn').addEventListener('click', openAdmin);
+        document.getElementById('adminBackBtn').addEventListener('click', closeAdmin);
+
+        // Support direct ?admin=1 query parameter for judges
+        if (window.location.search.indexOf('admin=1') !== -1) {
+          openAdmin();
+        }
+
+        // Start guided conversation
+        resetChat();
+      })();
+    </script>
+  </body>
+</html>

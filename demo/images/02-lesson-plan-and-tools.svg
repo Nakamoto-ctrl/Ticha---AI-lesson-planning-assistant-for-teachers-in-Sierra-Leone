@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 760" width="460" height="760" role="img" aria-label="Ticha classroom-aware lesson plan preview">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#0B6B4F" fill-opacity="0.07"/>
+    </pattern>
+    <filter id="shadow" x="-4%" y="-2%" width="108%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#12332B" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="460" height="760" fill="#F4F8F5"/>
+  <rect width="460" height="760" fill="url(#dots)"/>
+
+  <!-- Header -->
+  <rect width="460" height="60" fill="#0B6B4F"/>
+  <rect x="16" y="12" width="36" height="36" rx="10" fill="#F4F8F5"/>
+  <g transform="translate(21,15) scale(0.18)">
+    <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F"/>
+    <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+  </g>
+  <text x="64" y="37" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">Ticha</text>
+  <text x="444" y="36" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#FFD84D" text-anchor="end">Sierra Leone Lesson Plan</text>
+
+  <!-- Assistant Avatar -->
+  <g transform="translate(14,80) scale(0.22)">
+    <path d="M18 8h96a18 18 0 0 1 18 18v90a18 18 0 0 1-18 18H58l-30 26v-26H18A18 18 0 0 1 0 116V26A18 18 0 0 1 18 8z" fill="#0B6B4F"/>
+    <text x="66" y="108" font-family="Arial,sans-serif" font-weight="700" font-size="100" fill="#FFD84D" text-anchor="middle">α</text>
+  </g>
+
+  <!-- Lesson Plan Chat Bubble -->
+  <rect x="52" y="76" width="392" height="664" rx="16" fill="#FFFFFF" stroke="#D8E6DF" stroke-width="1.2" filter="url(#shadow)"/>
+
+  <!-- Metadata header -->
+  <text x="70" y="104" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#526B63">Primary 4 · Mathematics · 40 min · Over 50 pupils</text>
+  <line x1="70" y1="116" x2="426" y2="116" stroke="#E3EFE9" stroke-width="1"/>
+
+  <!-- Structured Sections -->
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" fill="#12332B">
+    <text x="70" y="140" font-size="13" font-weight="700" fill="#0B6B4F">Curriculum link:</text>
+    <text x="70" y="159" font-size="13">Sierra Leone curriculum.txt — Fractions, Decimals</text>
+    <text x="70" y="176" font-size="13">&amp; Percentages (adding simple fractions).</text>
+
+    <text x="70" y="204" font-size="13" font-weight="700" fill="#0B6B4F">Learning objectives:</text>
+    <text x="70" y="223" font-size="13">• Add fractions with the same denominator.</text>
+    <text x="70" y="241" font-size="13">• Solve market problems using Leones &amp; mangoes.</text>
+
+    <text x="70" y="269" font-size="13" font-weight="700" fill="#0B6B4F">Prior knowledge to check:</text>
+    <text x="70" y="288" font-size="13">• Hands-up check: naming 1/2 and 1/4 of an orange.</text>
+
+    <text x="70" y="316" font-size="13" font-weight="700" fill="#0B6B4F">Materials (low-cost &amp; local):</text>
+    <text x="70" y="335" font-size="13">• Chalk, blackboard, bottle tops, stones &amp; leaves.</text>
+
+    <text x="70" y="363" font-size="13" font-weight="700" fill="#0B6B4F">Introduction (5 min):</text>
+    <text x="70" y="382" font-size="13">• Cut a chalk circle as a Bo market mango shared in</text>
+    <text x="70" y="399" font-size="13">  4 equal pieces; ask what 1/4 + 2/4 makes.</text>
+
+    <text x="70" y="427" font-size="13" font-weight="700" fill="#0B6B4F">Main activities (17 min — adapted for 50+ pupils):</text>
+    <text x="70" y="446" font-size="13">• Step 1 (8 min): Model 2 board examples with</text>
+    <text x="70" y="463" font-size="13">  chorus response so back rows stay engaged.</text>
+    <text x="70" y="481" font-size="13">• Step 2 (9 min): Bench leaders check 2 exercises.</text>
+
+    <text x="70" y="509" font-size="13" font-weight="700" fill="#0B6B4F">Group activity (10 min) &amp; Quick assessment (8 min):</text>
+    <text x="70" y="528" font-size="13">• Bench pairs solve 3/8 + 2/8 with bottle tops.</text>
+    <text x="70" y="546" font-size="13">• 3 quick check questions with teacher answers.</text>
+
+    <text x="70" y="574" font-size="13" font-weight="700" fill="#0B6B4F">Homework (offline) &amp; Teacher notes:</text>
+    <text x="70" y="593" font-size="13">• Draw 2 food-sharing fractions at home. Watch out</text>
+    <text x="70" y="610" font-size="13">  for pupils adding denominators together.</text>
+  </g>
+
+  <!-- Checking Tip Box -->
+  <rect x="70" y="624" width="356" height="36" rx="8" fill="#FFFBEB" stroke="#F3DC7B"/>
+  <text x="82" y="646" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="11.5" fill="#12332B">
+    <tspan font-weight="700" fill="#0B6B4F">Tip to check this draft: </tspan>Check the answers yourself before class.
+  </text>
+
+  <!-- Mandatory Draft Disclaimer -->
+  <text x="70" y="680" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#0B6B4F">This is a draft. Please review it before use.</text>
+
+  <!-- Action Buttons -->
+  <line x1="70" y1="690" x2="426" y2="690" stroke="#E3EFE9" stroke-width="1"/>
+  <rect x="70" y="699" width="84" height="32" rx="9" fill="#F4F8F5" stroke="#C6DBD1"/>
+  <text x="112" y="719" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#12332B" text-anchor="middle">Copy</text>
+
+  <rect x="164" y="699" width="116" height="32" rx="9" fill="#F4F8F5" stroke="#C6DBD1"/>
+  <text x="222" y="719" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#12332B" text-anchor="middle">Save as PDF</text>
+
+  <rect x="290" y="699" width="112" height="32" rx="9" fill="#0B6B4F"/>
+  <text x="346" y="719" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" text-anchor="middle">Read aloud</text>
+</svg>
